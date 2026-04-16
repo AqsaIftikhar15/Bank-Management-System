@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Secure Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <!-- Background pattern -->
+    <div class="bg-pattern"></div>
+
+    <div class="dashboard-container">
+        <!-- Top Navigation Bar -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="bank-logo">
+                    <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                        <rect x="4" y="16" width="40" height="4" fill="currentColor"/>
+                        <rect x="12" y="8" width="4" height="12" fill="currentColor"/>
+                        <rect x="22" y="8" width="4" height="12" fill="currentColor"/>
+                        <rect x="32" y="8" width="4" height="12" fill="currentColor"/>
+                        <path d="M2 20L24 6L46 20H2Z" fill="currentColor"/>
+                        <rect x="6" y="24" width="4" height="14" fill="currentColor"/>
+                        <rect x="16" y="24" width="4" height="14" fill="currentColor"/>
+                        <rect x="26" y="24" width="4" height="14" fill="currentColor"/>
+                        <rect x="36" y="24" width="4" height="14" fill="currentColor"/>
+                        <rect x="2" y="38" width="44" height="4" fill="currentColor"/>
+                    </svg>
+                    <span>SECURE BANK</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <div class="nav-tabs">
+                    <a href="dashboard.html" class="nav-tab active">Dashboard</a>
+                    <a href="history.html" class="nav-tab">Transactions</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Loading...</span>
+                        <span class="user-account" id="userAccount">Acc: ----</span>
+                    </div>
+                </div>
+                <button class="btn btn-logout" id="logoutBtn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Status Banner -->
+            <div class="status-banner">
+                <div class="status-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <div class="status-text">
+                    <strong>System Operational</strong>
+                    <span>All banking services are running normally</span>
+                </div>
+                <div class="status-time" id="currentTime">--:--</div>
+            </div>
+
+            <!-- Balance & Quick Stats Row -->
+            <div class="dashboard-row">
+                <!-- Main Balance Card -->
+                <section class="balance-card">
+                    <div class="balance-card-top">
+                        <div class="balance-label">
+                            <span class="label-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                    <path d="M12 9v6M9 12h6"/>
+                                </svg>
+                            </span>
+                            <span>Available Balance</span>
+                        </div>
+                        <div class="balance-status">
+                            <span class="status-dot"></span>
+                            Active
+                        </div>
+                    </div>
+                    <div class="balance-amount" id="balanceAmount">Rs 0.00</div>
+                    <div class="balance-footer">
+                        <div class="balance-meta">
+                            <span>Account: <strong id="accountNumber">----</strong></span>
+                            <span class="meta-divider">•</span>
+                            <span>Updated: <strong id="lastUpdated">Just now</strong></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Stats -->
+                <aside class="stats-column">
+                    <div class="stat-card">
+                        <div class="stat-icon deposit">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Deposits</span>
+                            <span class="stat-value" id="statDeposits">Rs 0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon withdraw">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M6 12h12"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Withdrawals</span>
+                            <span class="stat-value" id="statWithdrawals">Rs 0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon transfers">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 3h5v5M8 21H3v-5M21 3l-9 9M3 21l9-9"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Transactions</span>
+                            <span class="stat-value" id="statCount">0</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Quick Actions -->
+            <section class="actions-section">
+                <div class="section-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Banking Services
+                    </h3>
+                </div>
+                <div class="actions-grid">
+                    <button class="action-card" data-action="withdraw">
+                        <div class="action-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2v20M6 12h12"/>
+                            </svg>
+                        </div>
+                        <div class="action-label">Withdraw</div>
+                        <div class="action-desc">Cash withdrawal</div>
+                    </button>
+                    <button class="action-card" data-action="deposit">
+                        <div class="action-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <div class="action-label">Deposit</div>
+                        <div class="action-desc">Add funds</div>
+                    </button>
+                    <button class="action-card" data-action="transfer">
+                        <div class="action-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M16 3h5v5M8 21H3v-5M21 3l-9 9M3 21l9-9"/>
+                            </svg>
+                        </div>
+                        <div class="action-label">Transfer</div>
+                        <div class="action-desc">Send money</div>
+                    </button>
+                    <button class="action-card" data-action="fastcash">
+                        <div class="action-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                        </div>
+                        <div class="action-label">Fast Cash</div>
+                        <div class="action-desc">Quick withdraw</div>
+                    </button>
+                    <button class="action-card" data-action="changepin">
+                        <div class="action-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <div class="action-label">Change PIN</div>
+                        <div class="action-desc">Update security</div>
+                    </button>
+                    <button class="action-card" data-action="history">
+                        <div class="action-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="16 12 12 8 8 12"/><line x1="12" y1="8" x2="12" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="action-label">History</div>
+                        <div class="action-desc">View records</div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Transaction Modal -->
+            <div id="transactionModal" class="modal" style="display: none;">
+                <div class="modal-backdrop"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div>
+                            <h3 id="modalTitle">Transaction</h3>
+                            <p class="modal-subtitle">Complete your banking request</p>
+                        </div>
+                        <button class="modal-close" id="modalClose">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 6L6 18M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="transactionForm" class="transaction-form">
+                            <!-- Dynamic form fields will be inserted here -->
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <section class="recent-section">
+                <div class="section-header">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Recent Activity
+                    </h3>
+                    <a href="history.html" class="view-all">
+                        View All
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="recent-list" id="recentTransactions">
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="16 12 12 8 8 12"/>
+                            </svg>
+                        </div>
+                        <p>No recent transactions</p>
+                        <small>Your activity will appear here</small>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+        });
+    </script>
+</body>
+</html>
